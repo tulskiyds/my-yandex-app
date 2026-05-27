@@ -1,0 +1,1388 @@
+﻿:root {
+  --color-white: #ffffff;
+  --color-beige: #e9ded4;
+  --color-red: #f54932;
+  --color-blue: #3057a2;
+  --color-text: #313131;
+  --color-dot: #313131;
+  --color-black: #1f1f1f;
+  --color-yellow: #fbce51;
+  --color-logo: #595653;
+  --color-muted: #d0d0d0;
+  --color-photo-bg: #424241;
+  --color-num-bg: #d9d9d9;
+  --container-padding: 72px;
+  --max-width: 1366px;
+  --font-body: "Golos Text", system-ui, sans-serif;
+  --font-display: "Merriweather", Georgia, serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 1.3;
+  color: var(--color-text);
+  background: var(--color-white);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+.dir-row {
+  display: flex;
+  flex-direction: row;
+}
+
+/* Бегущая строка */
+.ticker {
+  overflow: hidden;
+  background: var(--color-red);
+  color: var(--color-white);
+}
+
+.ticker-track {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: max-content;
+  padding: 18px 12px;
+  font-family: var(--font-display);
+  font-size: 22px;
+  line-height: 1.1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  animation: ticker-scroll 40s linear infinite;
+}
+
+.ticker-dot {
+  flex-shrink: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-white);
+}
+
+.ticker--hero {
+  display: none;
+}
+
+@keyframes ticker-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+/* Бегущая строка */
+
+/* Главный блок */
+.hero {
+  position: relative;
+  background: var(--color-beige);
+  overflow: hidden;
+}
+
+.hero-inner {
+  position: relative;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  min-height: 700px;
+  padding: 26px var(--container-padding) 0;
+}
+
+.logo {
+  position: relative;
+  z-index: 3;
+  display: inline-block;
+}
+
+.logo img {
+  width: min(245px, 60vw);
+  height: auto;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 3;
+  max-width: 542px;
+  margin-top: 62px;
+}
+
+.hero-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(36px, 5vw, 60px);
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.hero-title-line {
+  display: block;
+}
+
+.hero-title-line--center {
+  text-align: center;
+}
+
+.hero-title-line--right {
+  text-align: right;
+}
+
+.hero-subtitle {
+  margin: 24px 0 0;
+  font-size: 18px;
+  line-height: 1.3;
+  text-align: center;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 40px;
+}
+
+.hero-visual {
+  position: absolute;
+  right: -18%;
+  bottom: -8%;
+  width: min(140%, 1920px);
+  max-width: none;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.hero-visual img {
+  width: 100%;
+  height: auto;
+}
+/* Главный блок */
+
+/* Кнопки */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 200px;
+  min-height: 54px;
+  padding: 20px;
+  border-radius: 66px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.3;
+  text-align: center;
+  transition:
+    opacity 0.2s,
+    transform 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn:hover {
+  opacity: 0.85;
+}
+
+.btn--primary {
+  background: var(--color-black);
+  color: var(--color-white);
+}
+
+.btn--primary:hover {
+  background: var(--color-yellow);
+  color: var(--color-black);
+  opacity: 1;
+}
+
+.btn--outline {
+  background: transparent;
+  color: var(--color-black);
+  border: 2px solid var(--color-black);
+}
+
+.btn--outline:hover {
+  background: var(--color-black);
+  color: var(--color-white);
+  border-color: var(--color-black);
+  opacity: 1;
+}
+/* Кнопки */
+
+/* Заголовки секций */
+.section-title-typography {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(32px, 4.5vw, 54px);
+  line-height: 1.2;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.section-title-layout {
+  margin: 0 0 48px;
+  max-width: var(--max-width);
+  margin-left: auto;
+  margin-right: auto;
+  padding: 0 var(--container-padding);
+}
+/* Заголовки секций */
+
+/* Лекция */
+.lecture-inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+  align-items: center;
+  max-width: var(--max-width);
+  min-height: 250px;
+  margin: 80px auto 0px auto;
+  padding: 0 var(--container-padding) 0;
+}
+
+.lecture-inner > *:first-child {
+  flex: 1;
+  min-width: 300px;
+}
+
+.lecture-text {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(24px, 3vw, 36px);
+  line-height: 1.35;
+  text-transform: uppercase;
+}
+
+.lecture-text strong {
+  color: var(--color-red);
+  font-weight: 700;
+}
+
+.lecture-text--desktop {
+  display: block;
+}
+
+.lecture-text--mobile {
+  display: none;
+}
+/* Лекция */
+
+/* Турнир */
+.tournament-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 17px;
+  max-width: var(--max-width);
+  /* height: 562px; */
+  margin: 64px auto 0px auto;
+  padding: 0 var(--container-padding) 0 45px;
+  align-items: start;
+}
+
+.tournament-media {
+  width: clamp(280px, 35%, 474px);
+  transform: translate(0px, -47px);
+  flex: 0 1 auto;
+}
+
+.tournament-info {
+  flex: 1;
+  min-width: 300px;
+}
+
+.tournament-media img {
+  width: 100%;
+  /* width="474" height="527" */
+}
+
+.tournament-lead {
+  margin: 0 0 32px;
+  font-family: var(--font-display);
+  font-size: clamp(24px, 3vw, 36px);
+  line-height: 1.35;
+  text-transform: uppercase;
+}
+
+.tournament-lead strong {
+  color: var(--color-red);
+  font-weight: 700;
+}
+
+.tournament-details {
+  padding-top: 0;
+}
+
+/* отступ первой строки */
+.tournament-details > *:first-child .tournament-col1,
+.tournament-details > *:first-child .tournament-col2 {
+  padding-top: 0;
+}
+
+/* отступ последней строки */
+.tournament-details > *:last-child .tournament-col1,
+.tournament-details > *:last-child .tournament-col2 {
+  padding-bottom: 0;
+}
+
+.tournament-details > *:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.tournament-row {
+  display: flex;
+  flex-wrap: wrap;
+  border-bottom: 2px solid var(--color-muted);
+}
+
+.tournament-col1 {
+  max-width: 306px;
+  min-width: 306px;
+  padding: 16px 16px 16px 0;
+}
+
+.tournament-col2 {
+  flex: 1;
+  min-width: 200px;
+  max-width: 398px;
+  border-left: 2px solid var(--color-muted);
+  padding: 16px 0 16px 16px;
+}
+
+.tournament-label {
+  font-size: 20px;
+  line-height: 1.2;
+  opacity: 0.7;
+}
+
+.tournament-value {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.tournament-contact {
+  margin: 48px 0 0;
+  font-size: 20px;
+  line-height: 1.2;
+  color: var(--color-blue);
+}
+/* Турнир */
+
+/* Этапы */
+.stages {
+  margin-top: 153px;
+  padding: 0px var(--container-padding) 0px;
+}
+
+.stages .dir-row {
+  gap: 22px;
+}
+
+.sources-title {
+  max-width: var(--max-width);
+  font-size: 18px;
+  line-height: 1.2;
+  color: var(--color-blue);
+  margin: 0;
+  align-content: center;
+}
+
+.stages-list--desktop {
+  list-style: none;
+  margin: 0 auto;
+  padding: 0;
+  max-width: var(--max-width);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-rows: auto;
+  gap: 20px;
+}
+
+.stages-list--desktop > * {
+  box-sizing: border-box;
+}
+
+.stages-list--desktop {
+  padding: 0 var(--container-padding) 0;
+}
+
+.stage-card {
+  position: relative;
+  min-height: 112px;
+  padding: 20px;
+  display: flex;
+  flex-direction: row;
+}
+
+.stage-card.color {
+  background: var(--color-num-bg);
+}
+
+/* Позиционирование элементов в grid */
+.stages-list--desktop > :nth-child(1) {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.stages-list--desktop > :nth-child(2) {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.stages-list--desktop > :nth-child(3) {
+  grid-column: 3;
+  grid-row: 1 / span 2;
+}
+
+.stages-list--desktop > :nth-child(4) {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.stages-list--desktop > :nth-child(5) {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+.stages-list--desktop > :nth-child(6) {
+  grid-column: 1;
+  grid-row: 3;
+}
+
+.stages-list--desktop > :nth-child(7) {
+  grid-column: 2 / span 2;
+  grid-row: 3;
+}
+
+.stages-list--desktop > :nth-child(7) .stage-card-text {
+  width: 410px;
+}
+
+.stage-card-num {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  min-width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--color-white);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1;
+  margin-right: 16px;
+}
+
+.stage-card-num--second {
+  top: auto;
+  bottom: 20px;
+}
+
+.stage-card-num--second + .stage-card-text {
+  padding-bottom: 48px;
+}
+
+.stage-card-text {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+/* Этапы */
+
+/* Карусель*/
+.carousel {
+  position: relative;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 var(--container-padding);
+}
+
+.carousel-viewport {
+  overflow: hidden;
+}
+
+.carousel-track {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  transition: transform 0.4s ease;
+}
+
+.carousel-slide {
+  flex: 0 0 100%;
+  display: flex;
+  justify-content: center;
+  padding: 0 8px;
+}
+
+.carousel-slide img {
+  max-height: 320px;
+  width: auto;
+  object-fit: contain;
+}
+
+.carousel-title-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.carousel-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+.carousel-btn {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--color-text);
+  background: var(--color-white);
+  padding: 0;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.carousel-btn::before {
+  content: "";
+  display: none;
+  width: 9px;
+  height: 17px;
+  margin: 0 auto;
+  background: var(--color-text);
+  clip-path: polygon(100% 0, 0 50%, 100% 100%);
+}
+
+.carousel-btn img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.carousel-btn-icon {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.carousel-btn-img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.carousel-btn-img.default {
+  opacity: 1;
+}
+
+.carousel-btn:hover .carousel-btn-img.default {
+  opacity: 0;
+}
+
+.carousel-btn:hover .carousel-btn-img.hover {
+  opacity: 1;
+}
+
+/* Сброс hover при активном и фокусном состоянии на touch-устройствах */
+.carousel-btn:active .carousel-btn-img.default,
+.carousel-btn:focus .carousel-btn-img.default {
+  opacity: 1;
+}
+
+.carousel-btn:active .carousel-btn-img.hover,
+.carousel-btn:focus .carousel-btn-img.hover {
+  opacity: 0;
+}
+
+.carousel-btn:disabled .carousel-btn-img.default,
+.carousel-btn:disabled .carousel-btn-img.hover {
+  opacity: 0;
+}
+
+.carousel-btn:disabled .carousel-btn-img.disabled {
+  opacity: 1;
+}
+
+/* На устройствах без hover отключаем hover-эффекты */
+@media (hover: none) and (pointer: coarse) {
+  .carousel-btn:hover .carousel-btn-img.default {
+    opacity: 1;
+  }
+  .carousel-btn:hover .carousel-btn-img.hover {
+    opacity: 0;
+  }
+}
+
+.carousel-btn {
+  border: none;
+  background: transparent;
+}
+
+.carousel-btn--prev {
+  left: calc(var(--container-padding) - 8px);
+}
+
+.carousel-btn--prev::before {
+  transform: scaleX(-1);
+}
+
+.carousel-btn--prev .carousel-btn-img {
+  transform: rotate(180deg);
+}
+
+.carousel-btn--next {
+  right: calc(var(--container-padding) - 8px);
+}
+
+.carousel-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.carousel-counter {
+  display: flex;
+  margin: 0;
+  text-align: center;
+  font-size: 16px;
+  line-height: 1.2;
+  width: 35px;
+  gap: 1px;
+}
+
+.carousel-counter [data-current] {
+  opacity: 1;
+}
+
+.carousel-counter [data-total] {
+  opacity: 0.6;
+}
+
+/* Кружки */
+.carousel-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.carousel-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: #d9d9d9;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.carousel-dot.active {
+  background-color: var(--color-dot);
+}
+
+.carousel-dot:focus {
+  outline: 2px solid var(--color-dot);
+  outline-offset: 2px;
+}
+
+/* Карусель*/
+
+/* Карусель - мобильная версия */
+.carousel--stages {
+  display: none;
+}
+
+.carousel--stages .carousel-btn,
+.carousel--participants .carousel-btn {
+  position: static;
+  transform: none;
+}
+
+.carousel:not(.carousel--participants):not(.carousel--stages) .carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+}
+
+.stage-slide {
+  flex: 0 0 100%;
+  list-style: none;
+}
+
+.stage-slide--group {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.stage-slide--group .stage-card {
+  min-height: 140px;
+}
+/* Карусель - мобильная версия */
+
+/* Участники */
+.participants {
+  padding-top: 200px;
+  padding-bottom: 135px;
+}
+
+.carousel--participants .carousel-viewport {
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+.participant-card {
+  flex: 0 0 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 0 16px;
+  margin-bottom: 5px;
+}
+
+.participant-card-photo {
+  width: min(320px, 80vw);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--color-photo-bg);
+}
+
+.participant-card-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.participant-card-name {
+  margin: 28px 0 6px;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.participant-card-role {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.2;
+  opacity: 0.6;
+}
+
+.participant-card-more {
+  margin-top: 20px;
+  border: 1px solid var(--color-blue);
+  border-radius: 17px;
+  color: var(--color-blue);
+  font-size: 16px;
+  line-height: 11px;
+  font-weight: 500;
+  width: 113px;
+  height: 35px;
+  transition:
+    background-color 0.2s,
+    color 0.2s,
+    border-color 0.2s,
+    transform 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.participant-card-more:hover {
+  background: var(--color-blue);
+  color: var(--color-white);
+  border-color: var(--color-blue);
+}
+/* Участники */
+
+/* Footer */
+.footer {
+  background: var(--color-beige);
+}
+
+.footer-container {
+  max-width: var(--max-width);
+  padding: 0 var(--container-padding) 0;
+  margin: 0 auto;
+  height: 150px;
+  align-content: center;
+}
+
+.footer-text {
+  margin: 0 auto;
+  font-size: 16px;
+  line-height: 1.2;
+  text-align: center;
+  opacity: 0.6;
+}
+/* Footer */
+
+/* Мобила */
+@media (max-width: 768px) {
+  :root {
+    --container-padding: 20px;
+  }
+
+  /* Бегущая строка */
+  .ticker--between {
+    display: none;
+  }
+
+  .ticker--hero {
+    display: block;
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 4;
+  }
+
+  .ticker-track {
+    font-size: 16px;
+    padding: 10px 12px;
+  }
+
+  /* Главный блок */
+  .hero-inner {
+    min-height: 812px;
+    padding: 18px var(--container-padding) 56px;
+  }
+
+  .logo img {
+    width: 213px;
+  }
+
+  .hero-content {
+    margin-top: 40px;
+    max-width: none;
+  }
+
+  .hero-title {
+    font-size: 36px;
+  }
+
+  .hero-title-line--right {
+    text-align: right;
+  }
+
+  .hero-subtitle {
+    margin-top: 24px;
+    text-align: left;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+  }
+
+  .hero-visual {
+    right: -55%;
+    bottom: 38px;
+    width: 240%;
+  }
+
+  /* Кнопки */
+  .btn {
+    flex: none;
+    width: 100%;
+    padding: 18px 20px;
+    white-space: nowrap;
+  }
+
+  .btn br {
+    display: none;
+  }
+
+  .btn--outline {
+    background: rgba(255, 255, 255, 0.9);
+    border: none;
+    color: var(--color-black);
+  }
+
+  /* Программа */
+  .program {
+    padding: 48px var(--container-padding) 0;
+  }
+
+  /* Лекция */
+  .lecture,
+  .tournament {
+    padding: 0;
+  }
+
+  .lecture-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 261px;
+    max-width: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .lecture-space {
+    height: 335px;
+  }
+
+  /* Турнир */
+  .tournament-grid {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: initial;
+    padding: 0;
+    margin-top: 34px;
+    height: 100%;
+  }
+
+  .tournament-media {
+    width: calc(100% + 40px);
+    max-width: 474px;
+    transform: translate(-20px, 0px);
+  }
+
+  .tournament-lead {
+    font-size: 28px;
+    line-height: 1.35;
+    margin-bottom: 0;
+  }
+
+  .tournament-lead br {
+    display: none;
+  }
+
+  .tournament-lead-intro {
+    display: inline;
+    white-space: nowrap;
+  }
+
+  .tournament-label,
+  .tournament-value {
+    font-size: 20px;
+  }
+
+  .tournament-details > *:first-child {
+    padding-top: 44px;
+  }
+
+  .tournament-row {
+    gap: 0px;
+  }
+
+  .tournament-col1 {
+    padding: 16px 0 12px 0;
+  }
+
+  .tournament-col2 {
+    border-left: none;
+    padding: 0 0 12px 0;
+  }
+
+  .tournament-contact {
+    font-size: 18px;
+    margin-top: 40px;
+  }
+
+  .carousel--stages .carousel-controls {
+    margin-top: 28px;
+    gap: 16px;
+  }
+
+  /* Этапы */
+  .dir-row {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .stages {
+    padding: 48px 0 120px;
+  }
+
+  .stages .section-title-layout.section-title--stages {
+    margin-bottom: 148px;
+  }
+
+  .section-title--stages {
+    font-size: 36px;
+    margin-bottom: 20px;
+    line-height: 1.1;
+  }
+
+  .stages .sources-figure {
+    display: block;
+    padding: 0 var(--container-padding);
+    margin-bottom: 28px;
+    justify-content: flex-start;
+  }
+
+  .stages-list--desktop {
+    display: none;
+  }
+
+  /* Карусель */
+  .carousel--stages {
+    display: block;
+    padding: 0;
+  }
+
+  .carousel--stages .carousel-viewport {
+    padding: 0;
+  }
+
+  .carousel--stages .carousel-btn {
+    width: 36px;
+    height: 36px;
+    border: none;
+    background: transparent;
+  }
+
+  .carousel--stages .carousel-btn::before {
+    background: var(--color-white);
+  }
+
+  .stage-slide {
+    padding: 0 20px;
+  }
+
+  .stage-slide--group {
+    display: flex;
+    flex-direction: column;
+    gap: 0px;
+  }
+
+  .stage-slide--group > *:last-child {
+    padding-top: 28px !important;
+  }
+
+  .carousel--stages .stage-card {
+    height: 150px;
+    background: #d9d9d9;
+    padding-top: 62px;
+  }
+
+  .carousel--stages .stage-card--double-height {
+    height: 300px;
+  }
+
+  .carousel--stages .stage-card-num {
+    top: 62px;
+    left: 20px;
+  }
+
+  .carousel--stages .stage-card-text {
+    font-size: 18px;
+  }
+
+  /* Участники */
+  .carousel-controls--desktop {
+    display: none;
+  }
+
+  .carousel--participants {
+    padding: 0;
+  }
+
+  .carousel--participants .carousel-viewport {
+    max-width: none;
+    padding: 0;
+  }
+
+  .carousel--participants .carousel-track {
+    display: flex;
+    justify-content: flex-start;
+  }
+
+  .carousel--participants .carousel-btn {
+    width: 36px;
+    height: 36px;
+    border: none;
+    background: transparent;
+  }
+
+  .carousel--participants .carousel-btn::before {
+    background: var(--color-white);
+  }
+
+  .participants {
+    padding: 0 0 100px;
+  }
+
+  .participants .section-title-layout.section-title-typography {
+    font-size: 36px;
+    margin-bottom: 24px;
+  }
+
+  .participants .section-title-layout.carousel-title-controls {
+    margin-bottom: 40px;
+  }
+
+  .carousel--participants .participant-card {
+    flex: 0 0 100%;
+    padding: 0;
+    scroll-snap-align: start;
+    /* max-width: 367px; */
+    margin: 0 auto 40px;
+  }
+
+  .carousel--participants .participant-card-photo {
+    width: 244px;
+    height: 244px;
+    margin: 0 auto;
+  }
+
+  .carousel--participants .participant-card-more {
+    line-height: 1.2;
+  }
+
+  .carousel-counter {
+    width: 29px;
+  }
+
+  /* Footer */
+  .footer-container {
+    padding: 40px var(--container-padding) 60px;
+    height: 100%;
+  }
+
+  .footer-text {
+    text-align: left;
+  }
+}
+
+/* Адаптация для уменьшенной анимации */
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track {
+    animation: none;
+  }
+
+  .carousel-track {
+    transition: none;
+  }
+}
+
+/* Планшетный режим */
+@media (min-width: 768px) and (max-width: 999px) {
+  .tournament-media {
+    width: clamp(310px, 35%, 474px);
+    transform: translate(0px, -47px);
+  }
+
+  .tournament-row {
+    gap: 0px;
+  }
+
+  .tournament-col1 {
+    padding: 16px 0 12px 0;
+  }
+
+  .tournament-col2 {
+    border-left: none;
+    padding: 0 0 12px 0;
+    min-width: 275px;
+  }
+
+  /* Этапы */
+  .stages-list--desktop {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  /* Позиционирование элементов в grid */
+  .stages-list--desktop > :nth-child(1) {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .stages-list--desktop > :nth-child(2) {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .stages-list--desktop > :nth-child(3) {
+    grid-column: 1 / span 2;
+    grid-row: 2;
+  }
+
+  .stages-list--desktop > :nth-child(4) {
+    grid-column: 1;
+    grid-row: 3;
+  }
+
+  .stages-list--desktop > :nth-child(5) {
+    grid-column: 2;
+    grid-row: 3;
+  }
+
+  .stages-list--desktop > :nth-child(6) {
+    grid-column: 1;
+    grid-row: 4;
+  }
+
+  .stages-list--desktop > :nth-child(7) {
+    grid-column: 2;
+    grid-row: 4;
+  }
+
+  .stages-list--desktop > :nth-child(7) .stage-card-text {
+    width: 100% !important;
+  }
+
+  /* Участники */
+  .carousel--participants .carousel-viewport {
+    max-width: 100% !important;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  .carousel--participants .carousel-track {
+    display: flex !important;
+    justify-content: center !important;
+  }
+
+  .carousel--participants .participant-card {
+    flex: 0 0 calc(50% - 10px) !important;
+    max-width: calc(50% - 10px) !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  .carousel--participants .participant-card-role {
+    font-size: 20px;
+  }
+
+  /* Позиционирование кнопок карусели справа от заголовка */
+  .carousel-controls--mobile {
+    display: none !important;
+  }
+}
+
+/* Десктопный режим */
+@media (min-width: 1000px) {
+  /* Участники */
+  .carousel--participants .carousel-viewport {
+    max-width: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  .carousel--participants .carousel-track {
+    display: flex;
+  }
+
+  .carousel--participants .participant-card {
+    max-width: 414px;
+    padding: 0;
+    box-sizing: border-box;
+    margin: 0 auto 40px;
+  }
+  .carousel--participants .participant-card:last-child {
+    margin-right: 0;
+  }
+
+  .carousel--participants .participant-card-role {
+    font-size: 20px;
+  }
+
+  /* Позиционирование кнопок карусели справа от заголовка */
+  .carousel-controls--mobile {
+    display: none !important;
+  }
+  .participants {
+    position: relative;
+  }
+  .carousel--participants .carousel-controls {
+    position: absolute;
+    top: 0;
+    right: var(--container-padding);
+    margin-top: 0;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .carousel--participants .carousel-btn {
+    position: static;
+    transform: none;
+  }
+}
+
+@media (min-width: 828px) and (max-width: 1366px) {
+  .carousel--participants .carousel-viewport {
+    max-width: 828px;
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .carousel--participants .participant-card {
+    max-width: 414px;
+    min-width: 414px;
+    margin: 0 auto 40px;
+  }
+
+  .carousel--participants .participant-card-photo {
+    min-width: 244px;
+    min-height: 244px;
+    max-width: 320px;
+    max-height: 320px;
+    margin: 0 auto;
+  }
+}
+
+/* Зачёркивание красным цветом */
+.tournament-value.strikethrough {
+  text-decoration: line-through;
+  text-decoration-color: var(--color-red);
+}
+
+/* Анимация на кнопки */
+.btn,
+.carousel-btn,
+.participant-card-more {
+  transform-origin: center;
+  transition: transform 0.15s ease;
+}
+
+.btn:active,
+.carousel-btn:active,
+.participant-card-more:active {
+  transform: scale(1.08);
+}

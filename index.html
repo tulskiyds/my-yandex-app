@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <!-- Метаданные и подключение ресурсов -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Международный васюкинский турнир</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Merriweather:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body>
+    <main>
+      <!-- Главная-секция -->
+      <section class="hero" id="hero">
+        <div class="hero-inner">
+          <!-- Лого -->
+          <a class="logo" href="#hero" aria-label="Клуб четырёх коней">
+            <img src="assets/images/logo.png" width="245" height="36" alt="Клуб четырёх коней" />
+          </a>
+
+          <!-- Основной контент -->
+          <div class="hero-content">
+            <h1 class="hero-title">
+              <span class="hero-title-line">Превратите</span>
+              <span class="hero-title-line">уездный город</span>
+              <span class="hero-title-line hero-title-line--center">в столицу</span>
+              <span class="hero-title-line hero-title-line--right">земного шара</span>
+            </h1>
+            <p class="hero-subtitle">Оплатите взнос на телеграммы для организации Международного васюкинского турнира по шахматам</p>
+            <div class="hero-actions">
+              <a class="btn btn--primary" href="#program"> Поддержать<br />шахматную мысль </a>
+              <a class="btn btn--outline" href="#stages"> Подробнее<br />о турнире </a>
+            </div>
+          </div>
+
+          <!-- Иллюстрация -->
+          <picture class="hero-visual" aria-hidden="true">
+            <source media="(max-width: 768px)" srcset="assets/images/hero-mobile.png" />
+            <img src="assets/images/hero-illustration.png" alt="" width="1920" height="881" />
+          </picture>
+
+          <!-- Бегущая строка -->
+          <div class="ticker ticker--hero" aria-hidden="true">
+            <div class="ticker-track"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Бегущая строка между секциями -->
+      <div class="ticker ticker--between" aria-hidden="true">
+        <div class="ticker-track"></div>
+      </div>
+
+      <!-- Программа -->
+      <div class="program" id="program">
+        <section class="lecture" id="lecture">
+          <div class="lecture-inner">
+            <p class="lecture-text">
+              <span>Чтобы поддержать <br />Международный васюкинский <br />турнир </span>
+              <span> посетите лекцию на тему:</span>
+              <strong><br />«Плодотворная дебютная идея»</strong>
+            </p>
+          </div>
+        </section>
+
+        <!-- Турнир -->
+        <section class="tournament" id="tournament">
+          <div class="tournament-grid">
+            <div class="tournament-media">
+              <img src="assets/images/stages-collage.png" alt="Коллаж с шахматами и фотографиями" />
+            </div>
+            <div class="tournament-info">
+              <p class="tournament-lead">
+                <span class="tournament-lead-intro">и Сеанс </span>
+                <strong>одновременной игры <br />в шахматы на 160 досках</strong>
+                <span> гроссмейстера </span>
+                <span class="tournament-lead-intro">О. Бендера</span>
+              </p>
+
+              <div class="tournament-details">
+                <div class="tournament-row">
+                  <div class="tournament-col1">
+                    <span class="tournament-label">Место проведения:</span>
+                  </div>
+                  <div class="tournament-col2">
+                    <span class="tournament-value">Клуб «Картонажник»</span>
+                  </div>
+                </div>
+                <div class="tournament-row">
+                  <div class="tournament-col1">
+                    <span class="tournament-label">Дата и время мероприятия:</span>
+                  </div>
+                  <div class="tournament-col2">
+                    <span class="tournament-value">22 июня 1927 г. в 18:00</span>
+                  </div>
+                </div>
+                <div class="tournament-row">
+                  <div class="tournament-col1">
+                    <span class="tournament-label">Стоимость входных билетов:</span>
+                  </div>
+                  <div class="tournament-col2">
+                    <span class="tournament-value">20 коп.</span>
+                  </div>
+                </div>
+                <div class="tournament-row">
+                  <div class="tournament-col1">
+                    <span class="tournament-label">Плата за игру:</span>
+                  </div>
+                  <div class="tournament-col2">
+                    <span class="tournament-value">50 коп.</span>
+                  </div>
+                </div>
+                <div class="tournament-row">
+                  <div class="tournament-col1">
+                    <span class="tournament-label">Взнос на телеграммы:</span>
+                  </div>
+                  <div class="tournament-col2">
+                    <span class="tournament-value strikethrough">100 руб.</span>
+                    <span class="tournament-value">21 руб. 16 коп.</span>
+                  </div>
+                </div>
+              </div>
+              <p class="tournament-contact">По всем вопросам обращаться в администрацию к К. Михельсону</p>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Этапы -->
+      <section class="stages" id="stages">
+        <div class="section-title-layout section-title--stages">
+          <h2 class="section-title-typography">Этапы преображения</h2>
+          <div class="dir-row">
+            <h2 class="section-title-typography">Васюков</h2>
+            <p class="sources-title">Будущие источники <br />обогащения васюкинцев</p>
+          </div>
+        </div>
+
+        <!-- Список этапов для десктопа (JavaScript) -->
+        <ol class="stages-list--desktop"></ol>
+
+        <!-- Карусель этапов для мобильных (JavaScript) -->
+        <div class="carousel carousel--stages" data-carousel="stages">
+          <div class="carousel-viewport">
+            <ul class="carousel-track"></ul>
+          </div>
+          <div class="carousel-controls">
+            <button class="carousel-btn carousel-btn--prev" type="button" aria-label="Предыдущий этап">
+              <div class="carousel-btn-icon">
+                <img class="carousel-btn-img default" src="assets/images/button.svg" />
+                <img class="carousel-btn-img hover" src="assets/images/button-hover.svg" />
+                <img class="carousel-btn-img disabled" src="assets/images/button-disabled.svg" />
+              </div>
+            </button>
+            <div class="carousel-dots" aria-live="polite" role="tablist" aria-label="Индикаторы слайдов">
+              <!-- Кружки будут добавлены через JavaScript -->
+            </div>
+            <button class="carousel-btn carousel-btn--next" type="button" aria-label="Следующий этап">
+              <div class="carousel-btn-icon">
+                <img class="carousel-btn-img default" src="assets/images/button.svg" />
+                <img class="carousel-btn-img hover" src="assets/images/button-hover.svg" />
+                <img class="carousel-btn-img disabled" src="assets/images/button-disabled.svg" />
+              </div>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Участники турнира -->
+      <section class="participants" id="participants">
+        <div class="section-title-layout carousel-title-controls dir-row">
+          <h2 class="section-title-typography">Участники турнира</h2>
+          <div class="carousel-controls carousel-controls--desktop">
+            <button class="carousel-btn carousel-btn--prev" type="button" aria-label="Предыдущий участник">
+              <div class="carousel-btn-icon">
+                <img class="carousel-btn-img default" src="assets/images/button.svg" alt="" width="44" height="44" />
+                <img class="carousel-btn-img hover" src="assets/images/button-hover.svg" alt="" width="44" height="44" />
+                <img class="carousel-btn-img disabled" src="assets/images/button-disabled.svg" alt="" width="44" height="44" />
+              </div>
+            </button>
+            <p class="carousel-counter" aria-live="polite"><span data-current>1</span><span>/</span><span data-total>6</span></p>
+            <button class="carousel-btn carousel-btn--next" type="button" aria-label="Следующий участник">
+              <div class="carousel-btn-icon">
+                <img class="carousel-btn-img default" src="assets/images/button.svg" alt="" width="44" height="44" />
+                <img class="carousel-btn-img hover" src="assets/images/button-hover.svg" alt="" width="44" height="44" />
+                <img class="carousel-btn-img disabled" src="assets/images/button-disabled.svg" alt="" width="44" height="44" />
+              </div>
+            </button>
+          </div>
+        </div>
+        <div class="carousel carousel--participants" data-carousel="participants">
+          <div class="carousel-viewport">
+            <ul class="carousel-track">
+              <li class="participant-card">
+                <div class="participant-card-photo">
+                  <img src="assets/images/participant.png" alt="Хозе-Рауль Капабланка" />
+                </div>
+                <h3 class="participant-card-name">Хозе-Рауль Капабланка</h3>
+                <p class="participant-card-role">Чемпион мира по шахматам</p>
+                <button class="participant-card-more" type="button" aria-label="Подробнее о Хозе-Рауле Капабланке">Подробнее</button>
+              </li>
+              <li class="participant-card">
+                <div class="participant-card-photo">
+                  <img src="assets/images/participant.png" alt="Эммануил Ласкер" />
+                </div>
+                <h3 class="participant-card-name">Эммануил Ласкер</h3>
+                <p class="participant-card-role">Чемпион мира по шахматам</p>
+                <button class="participant-card-more" type="button" aria-label="Подробнее об Эммануиле Ласкере">Подробнее</button>
+              </li>
+              <li class="participant-card">
+                <div class="participant-card-photo">
+                  <img src="assets/images/participant.png" alt="Александр Алехин" />
+                </div>
+                <h3 class="participant-card-name">Александр Алехин</h3>
+                <p class="participant-card-role">Чемпион мира по шахматам</p>
+                <button class="participant-card-more" type="button" aria-label="Подробнее об Александре Алехине">Подробнее</button>
+              </li>
+              <li class="participant-card">
+                <div class="participant-card-photo">
+                  <img src="assets/images/participant.png" alt="Арон Нимцович" />
+                </div>
+                <h3 class="participant-card-name">Арон Нимцович</h3>
+                <p class="participant-card-role">Чемпион мира по шахматам</p>
+                <button class="participant-card-more" type="button" aria-label="Подробнее об Ароне Нимцовиче">Подробнее</button>
+              </li>
+              <li class="participant-card">
+                <div class="participant-card-photo">
+                  <img src="assets/images/participant.png" alt="Рихард Рети" />
+                </div>
+                <h3 class="participant-card-name">Рихард Рети</h3>
+                <p class="participant-card-role">Чемпион мира по шахматам</p>
+                <button class="participant-card-more" type="button" aria-label="Подробнее о Рихарде Рети">Подробнее</button>
+              </li>
+              <li class="participant-card">
+                <div class="participant-card-photo">
+                  <img src="assets/images/participant.png" alt="Остап Бендер" />
+                </div>
+                <h3 class="participant-card-name">Остап Бендер</h3>
+                <p class="participant-card-role">Гроссмейстер</p>
+                <button class="participant-card-more" type="button" aria-label="Подробнее об Остапе Бендере">Подробнее</button>
+              </li>
+            </ul>
+          </div>
+          <div class="carousel-controls carousel-controls--mobile">
+            <button class="carousel-btn carousel-btn--prev" type="button" aria-label="Предыдущий участник">
+              <div class="carousel-btn-icon">
+                <img class="carousel-btn-img default" src="assets/images/button.svg" alt="" width="44" height="44" />
+                <img class="carousel-btn-img hover" src="assets/images/button-hover.svg" alt="" width="44" height="44" />
+                <img class="carousel-btn-img disabled" src="assets/images/button-disabled.svg" alt="" width="44" height="44" />
+              </div>
+            </button>
+            <p class="carousel-counter" aria-live="polite"><span data-current>1</span><span>/</span><span data-total>6</span></p>
+            <button class="carousel-btn carousel-btn--next" type="button" aria-label="Следующий участник">
+              <div class="carousel-btn-icon">
+                <img class="carousel-btn-img default" src="assets/images/button.svg" alt="" width="44" height="44" />
+                <img class="carousel-btn-img hover" src="assets/images/button-hover.svg" alt="" width="44" height="44" />
+                <img class="carousel-btn-img disabled" src="assets/images/button-disabled.svg" alt="" width="44" height="44" />
+              </div>
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Футер -->
+    <footer class="footer">
+      <div class="ticker ticker--footer" aria-hidden="true">
+        <div class="ticker-track"></div>
+      </div>
+      <div class="footer-container">
+        <p class="footer-text">
+          Все персонажи, события и цитаты являются вымышленными и не принадлежат создателям сайта. С подробностями можно познакомиться в
+          главе XXXIV романа Ильи Ильфа и Евгения Петрова «Двенадцать стульев».
+        </p>
+      </div>
+    </footer>
+
+    <!-- Подключение основного JavaScript -->
+    <script src="main.js"></script>
+  </body>
+</html>
